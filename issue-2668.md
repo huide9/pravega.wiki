@@ -33,12 +33,21 @@ for each segment ` S(n), n∈{a,b,c}  ` in SC1, and each segment ` S(m),   m∈{
 
     if SC2 is a valid successor of SC1: 
 
-        if keyspace of S(m) is included in (split) or overlapped with (partially included - split 
-        and then merge) S(n), 
+        if keyspace of S(m) is included in (split) or overlapped with <br>
+        (partially included - split/merge and then merge/split) S(n), 
 	
-	    SC1.S(n) < SC2.S(m)  // (`creationEpoch` or `creationTime` can be used)
+	    verify:  SC1.S(n) < SC2.S(m)  // (`creationEpoch` or `creationTime` can be used)
 	
     if SC1.S(n) and SC2.S(m) are the same segment  // (same key range)
 
         goto a) 
 	
+
+Precondition:
+* key space for each stream should be defined and can be visited - consistency / overlap
+* key space for each segment in a stream should be available     - consistency / overlap
+* for checking the data `order` in a segment / stream cut, need access to predecessor of the current short cut. 
+
+potential: 
+* for huge amount stream cut validation, these operations could be a potential bottle-neck. - many checking items. possibly only check-on-use?
+
