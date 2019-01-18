@@ -6,7 +6,7 @@ here is the draft for how I plan t fix the issue#2668:
     2. overlapping - this can use the key space to verify too; each segment has its `range` ruled by `keyStart` and `keyEnd` <br>
     3. ordering    - see the `proposed solution` below
 
-## b. what does client need for the verification
+## b. what information does client need for the verification
 
     1 `full key space` definition for the given stream<br>
     2 Each segment contains `keyStart` `keyEnd` which can be used for key-space for the segment<br>
