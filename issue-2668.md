@@ -3,8 +3,17 @@ here is the draft for how I plan t fix the issue#2668:
 1. what to be verified
 
     • consistency – the segments’ key space should full fill the `full key space` definition of the given stream<br>
-    • overlapping - this can use the key space to verify too; each segment has its “scope” ruled by `keyStart` and `keyEnd` 
-    • ordering    - 
+    • overlapping - this can use the key space to verify too; each segment has its `range` ruled by `keyStart` and `keyEnd` <br>
+    • ordering    - <br>
+
+2. what does client need for the verification
+
+    • `full key space` definition for the given stream<br>
+    • Each segment contains `keyStart` `keyEnd` which can be used for key-space for the segment<br>
+    • offsets of each segment<br>
+    • stream cut predecessor  <br>
+
+Proposed solution:
 
 consider 2 situations: 
 a). no segment split and merge
@@ -35,9 +44,3 @@ for each segment ( S(n), n∈{a,b,c}  ) in SC1, and each segment ( S(m),   m∈{
     if SC1.S(n) and SC2.S(m) are the same segment  // (same key range)
         goto a) 
 	
-2. what does client need for the verification
-
-    • ‘full key space’ definition for the given stream
-    • Each segment contains `keyStart` `keyEnd` which can be used for key-space for the segment
-    • offsets of each segment
-    • stream cut predecessor  
