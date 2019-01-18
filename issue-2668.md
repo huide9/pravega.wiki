@@ -27,9 +27,10 @@ note: * both cuts contain Si, Sj, Sk indicate that the 2 cuts are located on sam
 
  
 #### 2). if there’s segments merge/split:
-for the given stream, any 2 stream cuts SC1 and SC2, represented as `SC1 {Sa:off,Sb:off,Sc:off}, SC2{Sx:off,Sy:off,Sz:off}`
+for the given stream, 2 adjacent stream cuts SC1 and SC2, represented as <br>
+`SC1 - {Sa:off,Sb:off,Sc:off}, SC2 - {Sx:off,Sy:off,Sz:off}`
 
-    for each segment ` S(n), n∈{a,b,c}  ` in SC1, and each segment ` S(m),   m∈{x,y,z} ` in SC2;
+    for each segment in stream cut SC1 - `S(n), n∈{a,b,c}`; each segment in SC2 - `S(m),m∈{x,y,z}`;
 
       if SC2 is a valid successor of SC1: 
 
