@@ -2,7 +2,7 @@ here is the draft for how I plan t fix the issue#2668:
 
 1. what to be verified
 
-    • consistency – the segments’ key space should full fill the `full key space` definition of the given stream
+    • consistency – the segments’ key space should full fill the `full key space` definition of the given stream<br>
     • overlapping - this can use the key space to verify too; each segment has its “scope” ruled by `keyStart` and `keyEnd` 
     • ordering    - 
 
