@@ -3,8 +3,9 @@ here is the draft for how I plan t fix the issue#2668:
 ## a. what to be verified
 
     1. consistency – the segments’ key space should full fill the `full key space` definition of the given stream<br>
-    2. overlapping - this can use the key space to verify too; each segment has its `range` ruled by `keyStart` and `keyEnd` <br>
+    2. overlapping - this can use the key space to verify too; each segment has its `range` ruled by `keyStart` and `keyEnd` <br>   
     3. ordering    - see the `proposed solution` below
+*both 1 & 2 has been resolved by RecordHelper.validateStreamCut()
 
 ## b. what information does client need for the verification
 
