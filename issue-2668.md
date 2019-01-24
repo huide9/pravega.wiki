@@ -9,10 +9,8 @@ here is the draft for how I plan t fix the issue#2668:
 
 ## b. what information does client need for the verification
 
-    1 `full key space` definition for the given stream<br>
-    2 Each segment contains `keyStart` `keyEnd` which can be used for key-space for the segment<br>
-    3 offsets of each segment<br>
-    4 stream cut predecessor  <br>
+    1 `full key space` definition for the given stream           // that's (0, 1)     
+    2 predecessor for verifying the "order"   
 
 ## Proposed solution for verify order
 ### consider 2 situations: 
