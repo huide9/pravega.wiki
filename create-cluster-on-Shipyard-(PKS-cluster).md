@@ -30,18 +30,23 @@ But take notes for creating a new one in the future
 
 try that now, assuming you have the pks client installed
 
-#4) Now, you can list the existing cluster. Please type `pks clusters`
+# 4) Now, you can list the existing cluster. 
+Please type `pks clusters`
 
-#5) You will see a cluster called `test-raul3`, this will be yours from now on. To access this cluster, execute:
-`pks get-credentials  <cluster-name>`
+# 5) You will 
+see a cluster called `test-raul3`, this will be yours from now on. To access this cluster, execute:
+```
+pks get-credentials  <cluster-name>
+```
 
-#6) For each cluster you want to contact, you need to add it in the `/etc/hosts` file. So, to get the IP address of the clusters, please execute `pks cluster test-raul3`
+# 6) For each cluster 
+you want to contact, you need to add it in the `/etc/hosts` file. So, to get the IP address of the clusters, please execute `pks cluster test-raul3`
 
-[2:25 PM]
 do you see the IP?
 
-#7) Now, just configure the kubernetes client: `kubectl config use-context <cluster-name>` 
+# 7) Now, 
+just configure the kubernetes client: `kubectl config use-context <cluster-name>` 
 
-[2:27 PM]
-
-#8 ) Execute `kubectl get pods --all-namespaces` to see the default pods
+# 8) Execute
+ `kubectl get pods --all-namespaces` 
+to see the default pods
