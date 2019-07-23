@@ -17,36 +17,35 @@
 ```
 
 
-# 2) If you want to create a cluster, you just need to type:
+# 2) to create a cluster
 ```
 pks create-cluster test-wenqi-e test-wenqi.shipyard.local -p <flavor> -n <instances>
 ```
-Flavor can be `small`, `medium`, `large` or whatever the plans defined for this PKS environment in the Ops Manager. Now, you don't need to create a cluster, I will give you one.
+Flavor can be `small`, `medium`, `large` or whatever the plans defined for this PKS environment in the Ops Manager. 
 
 But take notes for creating a new one in the future
 
-# 3) But, before managing any cluster, you need to log in into `Shipyard`:
+# 3) before managing any cluster, you need to log in into `Shipyard`:
 `pks login -a pks-api.shipyard.local -u lab-admin -p P@ssw0rd -k`
 
-try that now, assuming you have the pks client installed
+assuming you have the pks client installed
 
-# 4) Now, you can list the existing cluster. 
-Please type `pks clusters`
+# 4) list the existing cluster. 
+`pks clusters`
+You will see a cluster called `test-raul3`, 
 
-# 5) You will 
-see a cluster called `test-raul3`, this will be yours from now on. To access this cluster, execute:
+# 5) To access this cluster, execute:
 ```
 pks get-credentials  <cluster-name>
 ```
 
-# 6) For each cluster 
-you want to contact, you need to add it in the `/etc/hosts` file. So, to get the IP address of the clusters, please execute `pks cluster test-raul3`
+# 6) add cluster into `/etc/hosts`
+For each cluster you want to contact, you need to add it in the `/etc/hosts` file. So, to get the IP address of the clusters, please execute `pks cluster test-raul3`
 
 do you see the IP?
 
-# 7) Now, 
-just configure the kubernetes client: `kubectl config use-context <cluster-name>` 
+# 7) configure the kubernetes client: 
+`kubectl config use-context <cluster-name>` 
 
-# 8) Execute
- `kubectl get pods --all-namespaces` 
-to see the default pods
+# 8) to see the default pods
+`kubectl get pods --all-namespaces` 
