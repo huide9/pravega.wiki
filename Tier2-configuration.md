@@ -4,3 +4,7 @@ install
 
 choose your nfs server
 First need to delete that particular pv and sc
+
+
+you cluster is using server-provisioner
+it should use client provisioner (e
