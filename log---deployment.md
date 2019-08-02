@@ -193,8 +193,9 @@ parameters:
 helm install --name shaka-zulu --set nfs.server=10.249.249.131 --set nfs.path=/ifs/pravega-test/pks/ --set storageClass.name=nfs --set nfs.mountOptions="{nolock,sec=sys,vers=4.0}" .
 ```
 ### 4. Create PVC
+`kubectl create -f pvc.yaml`
+
 ```
-kubectl create -f pvc.yaml
 kind: PersistentVolumeClaim
 apiVersion: v1
 metadata:
