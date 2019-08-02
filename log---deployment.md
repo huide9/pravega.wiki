@@ -214,9 +214,208 @@ spec:
 
 # mine:
 0. tiller
-1. storageClass
-2. install nfs-client-provisioner & mount isilon cluster
 ```
-huide@wkstn-hyin:/src/helm$ helm install --set nfs.server=10.249.249.133 --set nfs.path=/ifs/shipyard --set storageClass.name=nfs --set nfs.mountOptions='{nolock,sec=sys,vers=4.0}' charts/stable/nfs-client-provisioner
+kubectl create serviceaccount --namespace kube-system tiller
+kubectl create clusterrolebinding tiller-cluster-rule --clusterrole=cluster-admin --serviceaccount=kube-system:tiller
+helm init --service-account tiller
 ```
-3. 
+1. storageClass & PVC
+SC
+```
+kind: StorageClass
+apiVersion: storage.k8s.io/v1
+metadata:
+  name: standard
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "true"
+provisioner: kubernetes.io/vsphere-volume
+parameters:
+  datastore: vsanDatastore 
+```
+pvc:
+```
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: pravega-tier2
+spec:
+  storageClassName: "nfs"
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 900Gi
+
+```
+2. install nfs-client-provisioner & mount isilon cluster 
+shipyard:
+```
+$ helm install --name simba --set nfs.server=10.249.249.133 --set nfs.path=/ifs/shipyard/test-huide --set storageClass.name=nfs --set nfs.mountOptions='{nolock,sec=sys,vers=4.0}' charts/stable/nfs-client-provisioner
+```
+frost:
+```
+$ helm install --name zazu --set nfs.server=10.249.249.138 --set nfs.path=/ifs/frost --set storageClass.name=nfs --set nfs.mountOptions='{nolock,sec=sys,vers=4.0}' charts/stable/nfs-client-provisioner
+```
+3. zookeeper
+crd:
+```
+apiVersion: apiextensions.k8s.io/v1beta1
+kind: CustomResourceDefinition
+metadata:
+  name: zookeeperclusters.zookeeper.pravega.io
+spec:
+  group: zookeeper.pravega.io
+  names:
+    kind: ZookeeperCluster
+    listKind: ZookeeperClusterList
+    plural: zookeeperclusters
+    singular: zookeepercluster
+    shortNames:
+      - zk
+  additionalPrinterColumns:
+  - name: Replicas
+    type: integer
+    description: The number of ZooKeeper servers in the ensemble
+    JSONPath: .status.replicas
+  - name: Ready Replicas
+    type: integer
+    description: The number of ZooKeeper servers in the ensemble that are in a Ready state
+    JSONPath: .status.readyReplicas
+  - name: Internal Endpoint
+    type: string
+    description: Client endpoint internal to cluster network
+    JSONPath: .status.internalClientEndpoint
+  - name: External Endpoint
+    type: string
+    description: Client endpoint external to cluster network via LoadBalancer
+    JSONPath: .status.externalClientEndpoint
+  - name: Age
+    type: date
+    JSONPath: .metadata.creationTimestamp
+  scope: Namespaced
+  version: v1beta1
+  subresources:
+    status: {}
+
+```
+rbac:
+```
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: zookeeper-operator
+
+---
+
+kind: ClusterRole
+apiVersion: rbac.authorization.k8s.io/v1beta1
+metadata:
+  name: zookeeper-operator
+rules:
+- apiGroups:
+  - zookeeper.pravega.io
+  resources:
+  - "*"
+  verbs:
+  - "*"
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  - services
+  - endpoints
+  - persistentvolumeclaims
+  - events
+  - configmaps
+  - secrets
+  verbs:
+  - "*"
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - daemonsets
+  - replicasets
+  - statefulsets
+  verbs:
+  - "*"
+- apiGroups:
+  - policy
+  resources:
+  - poddisruptionbudgets
+  verbs:
+  - "*"
+
+---
+
+kind: ClusterRoleBinding
+apiVersion: rbac.authorization.k8s.io/v1beta1
+metadata:
+  name: zookeeper-operator-cluster-role-binding
+subjects:
+- kind: ServiceAccount
+  name: zookeeper-operator
+  namespace: default
+roleRef:
+  kind: ClusterRole
+  name: zookeeper-operator
+  apiGroup: rbac.authorization.k8s.io
+
+```
+operator:
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zookeeper-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: zookeeper-operator
+  template:
+    metadata:
+      labels:
+        name: zookeeper-operator
+    spec:
+      serviceAccountName: zookeeper-operator
+      containers:
+        - name: zookeeper-operator
+          # Replace this with the built image name
+          image: pravega/zookeeper-operator:latest
+          ports:
+          - containerPort: 60000
+            name: metrics
+          command:
+          - zookeeper-operator
+          imagePullPolicy: Always
+          readinessProbe:
+            exec:
+              command:
+                - stat
+                - /tmp/operator-sdk-ready
+            initialDelaySeconds: 4
+            periodSeconds: 10
+            failureThreshold: 1
+          env:
+          - name: WATCH_NAMESPACE
+            value: ""
+          - name: POD_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: metadata.name
+          - name: OPERATOR_NAME
+            value: "zookeeper-operator"
+```
+zookeeper:
+```
+apiVersion: "zookeeper.pravega.io/v1beta1"
+kind: "ZookeeperCluster"
+metadata:
+  name: "zknala"
+spec:
+  size: 3
+  persistence:
+    reclaimPolicy: Delete
+```
+4. pravega
