@@ -1,8 +1,5 @@
 [deployment](#deployment)
   - [build pravega image](#build-pravega-image)
-  - [zookeeper yaml file](#zookeeper-yaml-file)
-  - [pravega deployment](#pravega-deployment) 
-    - [pravega operator yaml file](#pravega-operator-yaml-file)
   - [step by step](#step-by-step)
     - [1. Installing tiller pod](#1-Installing-tiller-pod)
     - [2. Creating storage class](#2-Creating-storage-class)
@@ -11,6 +8,9 @@
     - [5. Deploy zookeeper-operator](#5-Deploy-zookeeper-operator)
     - [6. Deploy pravega-operator used 0.3.3-rc1](#6-Deploy-pravega-operator-used-0.3.3-rc1)
     - [7. Deploy pravega](#7-Deploy-pravega)
+
+[mine](#mine)
+
 # deployment
 
 ## build pravega image
@@ -18,7 +18,51 @@
 ./gradlew buildPravegaImage
 ```
 
-## zookeeper yaml file
+## step by step
+### 1 Installing tiller pod
+```
+helm init
+kubectl create serviceaccount --namespace kube-system tiller
+kubectl create clusterrolebinding tiller-cluster-rule --clusterrole=cluster-admin --serviceaccount=kube-system:tiller
+kubectl patch deploy --namespace kube-system tiller-deploy -p '{"spec":{"template":{"spec":{"serviceAccount":"tiller"}}}}'
+
+```
+### 2. Creating storage class
+```
+kubectl create -f FILE.yaml
+
+```
+#### FILE.yaml 
+```
+kind: StorageClass
+metadata:
+  name: standard
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "true"
+provisioner: kubernetes.io/vsphere-volume
+parameters:
+  datastore: vsanDatastore 
+```
+### 3. Creating tier2
+```
+helm install --name shaka-zulu --set nfs.server=10.249.249.131 --set nfs.path=/ifs/pravega-test/pks/ --set storageClass.name=nfs --set nfs.mountOptions="{nolock,sec=sys,vers=4.0}" .
+```
+### 4. Create PVC
+```
+kubectl create -f pvc.yaml
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: pravega-tier2
+spec:
+  storageClassName: "nfs"
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 500Gi
+```
+### 5. Deploy zookeeper-operator
 ```
 apiVersion: "zookeeper.pravega.io/v1beta1"
 kind: "ZookeeperCluster"
@@ -46,10 +90,8 @@ spec:
       requests:
         storage: 100Gi
 ```
-
-## pravega deployment 
-
-### pravega operator yaml file
+### 6. Deploy pravega-operator used 0.3.3-rc1
+### 7. Deploy pravega 
 ```
 apiVersion: "pravega.pravega.io/v1alpha1"
 kind: "PravegaCluster"
@@ -163,56 +205,8 @@ spec:
           claimName: pravega-tier2
 ```
 
-## step by step
-### 1 Installing tiller pod
-```
-helm init
-kubectl create serviceaccount --namespace kube-system tiller
-kubectl create clusterrolebinding tiller-cluster-rule --clusterrole=cluster-admin --serviceaccount=kube-system:tiller
-kubectl patch deploy --namespace kube-system tiller-deploy -p '{"spec":{"template":{"spec":{"serviceAccount":"tiller"}}}}'
 
-```
-### 2. Creating storage class
-```
-kubectl create -f FILE.yaml
-
-```
-#### FILE.yaml 
-```
-kind: StorageClass
-metadata:
-  name: standard
-  annotations:
-    storageclass.kubernetes.io/is-default-class: "true"
-provisioner: kubernetes.io/vsphere-volume
-parameters:
-  datastore: vsanDatastore 
-```
-### 3. Creating tier2
-```
-helm install --name shaka-zulu --set nfs.server=10.249.249.131 --set nfs.path=/ifs/pravega-test/pks/ --set storageClass.name=nfs --set nfs.mountOptions="{nolock,sec=sys,vers=4.0}" .
-```
-### 4. Create PVC
-```
-kubectl create -f pvc.yaml
-kind: PersistentVolumeClaim
-apiVersion: v1
-metadata:
-  name: pravega-tier2
-spec:
-  storageClassName: "nfs"
-  accessModes:
-    - ReadWriteMany
-  resources:
-    requests:
-      storage: 500Gi
-```
-### 5. Deploy zookeeper-operator
-### 6. Deploy pravega-operator used 0.3.3-rc1
-### 7. Deploy pravega 
-
-
-# mine:
+# mine
 0. tiller
 ```
 kubectl create serviceaccount --namespace kube-system tiller
