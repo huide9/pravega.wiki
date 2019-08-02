@@ -193,9 +193,8 @@ parameters:
 helm install --name shaka-zulu --set nfs.server=10.249.249.131 --set nfs.path=/ifs/pravega-test/pks/ --set storageClass.name=nfs --set nfs.mountOptions="{nolock,sec=sys,vers=4.0}" .
 ```
 ### 4. Create PVC
-`kubectl create -f pvc.yaml`
-
 ```
+kubectl create -f pvc.yaml
 kind: PersistentVolumeClaim
 apiVersion: v1
 metadata:
@@ -211,3 +210,13 @@ spec:
 ### 5. Deploy zookeeper-operator
 ### 6. Deploy pravega-operator used 0.3.3-rc1
 ### 7. Deploy pravega 
+
+
+# mine:
+0. tiller
+1. storageClass
+2. install nfs-client-provisioner & mount isilon cluster
+```
+huide@wkstn-hyin:/src/helm$ helm install --set nfs.server=10.249.249.133 --set nfs.path=/ifs/shipyard --set storageClass.name=nfs --set nfs.mountOptions='{nolock,sec=sys,vers=4.0}' charts/stable/nfs-client-provisioner
+```
+3. 
