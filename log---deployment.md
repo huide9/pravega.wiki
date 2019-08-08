@@ -10,6 +10,13 @@
     - [7. Deploy pravega](#7-Deploy-pravega)
 
 [mine](#mine)
+  - [steps](#steps)
+    - [0. tiller](#0-tiller)
+    - [1. storageClass & PVC](#1-storageClass-and-PVC)
+    - [2. nfs-client-provisioner & isilon cluster](#2-nfs-client-provisioner-and-isilon-cluster)
+    - [3. zookeeper](#zookeeper)
+    - [4. pravega](#4-pravega)
+      - [operator](#operator)
 
 # deployment
 
@@ -207,14 +214,16 @@ spec:
 
 
 # mine
+
 ## steps:
+
 ### 0. tiller
 ```
 kubectl create serviceaccount --namespace kube-system tiller
 kubectl create clusterrolebinding tiller-cluster-rule --clusterrole=cluster-admin --serviceaccount=kube-system:tiller
 helm init --service-account tiller
 ```
-### 1. storageClass & PVC
+### 1. storageClass and PVC
 #### SC
 ```
 kind: StorageClass
@@ -242,7 +251,7 @@ spec:
       storage: 900Gi
 
 ```
-### 2. install nfs-client-provisioner & mount isilon cluster 
+### 2. nfs-client-provisioner and isilon cluster 
 #### shipyard:
 ```
 $ helm install --name simba --set nfs.server=10.249.249.133 --set nfs.path=/ifs/shipyard/test-huide --set storageClass.name=nfs --set nfs.mountOptions='{nolock,sec=sys,vers=4.0}' charts/stable/nfs-client-provisioner
