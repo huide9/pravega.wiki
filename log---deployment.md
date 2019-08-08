@@ -10,7 +10,7 @@
     - [7. Deploy pravega](#7-Deploy-pravega)
 
 [mine](#mine)
-  - [steps](#steps)
+  - [deployment](#deployment)
     - [0. tiller](#0-tiller)
     - [1. storageClass & PVC](#1-storageClass-and-PVC)
     - [2. nfs-client-provisioner & isilon cluster](#2-nfs-client-provisioner-and-isilon-cluster)
@@ -215,7 +215,7 @@ spec:
 
 # mine
 
-## steps:
+## deployment:
 
 ### 0. tiller
 ```
@@ -440,3 +440,23 @@ heml install charts/pravega-operator --name mufasa
 ```
 helm install charts/pravega --name <preferred-name> --set zookeeperUri=example-clineg:2181 --set pravega.tier2=pravega-tier2
 ```
+## longevity
+### execution
+```
+$ python tools\longevity_tests.py --image-repository=raulgracia/pravega-longevity --image-tag=26.5e8ec4b-0.5.0-2308.c49f794-SNAPSHOT-jdk11-jaxb-4 --controller-uri=tcp://10.100.200.21:9090 --test=small-key deploy
+```
+### monitor
+
+to see if pravega-longevity run:
+```
+$ kb get pods --all-namespaces
+```
+to see details of the manger pod
+```
+$ kubectl -n pravega-longevity describe pod small-key-manager-7c6b84c46f-rqft8
+```
+checking log
+```
+$ kb -n pravega-longevity logs -f small-key-manager-7c6b84c46f-rqft8
+```
+
