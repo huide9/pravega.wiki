@@ -6,3 +6,18 @@ Thanks @huide, indeed the `TODO` list looks good but it looks a bit extensive to
 4) _Performance degradation_: Another interesting aspect you mentioned is regarding metrics. After having the hello world job running, it would be great to include the metrics that the Platform is using in our longevity tests (https://github.com/pravega/pravega-influxdb, https://github.com/pravega/pravega-grafana). With metrics in place, we could exercise the alerts defined for Pravega (https://asdwiki.isus.emc.com:8443/display/NAUT/Definition+of+Alerts+in+Pravega) in Grafana and send notifications to a `pravega-longevity` Slack channel in the case that some of the alerts are triggered, so we could react to that. This would also be useful to understand whether current alerts are well defined, or even to come up with new ones.
 
 Sorry for the long post, just wanted to give my feedback so far :slightly_smiling_face: (edited) 
+
+---------------------------------------<br>
+08/08 logs:
+---------------------------------------<br>
+
+1) Before starting executing experiments, first clean up any data from previous executions (have a look to the system tests jankins job to have an idea):
+- Remove Pravega: kubectl delete -f pravega.yaml
+- Remove Tier 2: kubectl delete -f pravega-tier2.yaml
+- Remove Zookeeper: kubectl delete -f zk.yaml
+(be sure to configure the last step in the Zookeeper Operator to ensure you delete also de PVCs, otherwise do it manually in your job)
+2) Use the appropriate Zookeeper image (important bugfix in there): pravega/zookeeper:0.2.2
+Raul Gracia 12:00 PM
+py tools\longevity_tests.py --image-repository=raulgracia/pravega-longevity --image-tag=26.5e8ec4b-0.5.0-2308.c49f794-SNAPSHOT-jdk11-jaxb-4 --controller-uri=tcp://10.100.200.226:9090 --test=small-key deploy
+Raul Gracia 12:15 PM
+https://asdstash.isus.emc.com/projects/NAUT/repos/nautilus-pipelines
