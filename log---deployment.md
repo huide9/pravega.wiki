@@ -207,14 +207,15 @@ spec:
 
 
 # mine
-0. tiller
+## steps:
+### 0. tiller
 ```
 kubectl create serviceaccount --namespace kube-system tiller
 kubectl create clusterrolebinding tiller-cluster-rule --clusterrole=cluster-admin --serviceaccount=kube-system:tiller
 helm init --service-account tiller
 ```
-1. storageClass & PVC
-SC
+### 1. storageClass & PVC
+#### SC
 ```
 kind: StorageClass
 apiVersion: storage.k8s.io/v1
@@ -226,7 +227,7 @@ provisioner: kubernetes.io/vsphere-volume
 parameters:
   datastore: vsanDatastore 
 ```
-pvc:
+#### pvc:
 ```
 kind: PersistentVolumeClaim
 apiVersion: v1
@@ -241,17 +242,17 @@ spec:
       storage: 900Gi
 
 ```
-2. install nfs-client-provisioner & mount isilon cluster 
-shipyard:
+### 2. install nfs-client-provisioner & mount isilon cluster 
+#### shipyard:
 ```
 $ helm install --name simba --set nfs.server=10.249.249.133 --set nfs.path=/ifs/shipyard/test-huide --set storageClass.name=nfs --set nfs.mountOptions='{nolock,sec=sys,vers=4.0}' charts/stable/nfs-client-provisioner
 ```
-frost:
+#### frost:
 ```
 $ helm install --name zazu --set nfs.server=10.249.249.138 --set nfs.path=/ifs/frost --set storageClass.name=nfs --set nfs.mountOptions='{nolock,sec=sys,vers=4.0}' charts/stable/nfs-client-provisioner
 ```
-3. zookeeper
-crd:
+### 3. zookeeper
+#### crd:
 ```
 apiVersion: apiextensions.k8s.io/v1beta1
 kind: CustomResourceDefinition
@@ -292,7 +293,7 @@ spec:
     status: {}
 
 ```
-rbac:
+#### rbac:
 ```
 apiVersion: v1
 kind: ServiceAccount
@@ -356,7 +357,7 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
 
 ```
-operator:
+#### operator:
 ```
 apiVersion: apps/v1
 kind: Deployment
@@ -401,7 +402,8 @@ spec:
           - name: OPERATOR_NAME
             value: "zookeeper-operator"
 ```
-zookeeper:
+#### zookeeper:
+##### yaml
 ```
 apiVersion: "zookeeper.pravega.io/v1beta1"
 kind: "ZookeeperCluster"
@@ -412,4 +414,20 @@ spec:
   persistence:
     reclaimPolicy: Delete
 ```
-4. pravega
+##### cmd
+```
+kb create -f zk.yaml
+```
+### 4. pravega
+#### operator
+##### yaml
+##### cmd
+```
+heml install charts/pravega-operator --name mufasa
+```
+#### pravegacluster
+##### yaml
+##### cmd
+```
+helm install charts/pravega --name <preferred-name> --set zookeeperUri=example-clineg:2181 --set pravega.tier2=pravega-tier2
+```
