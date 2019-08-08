@@ -8,7 +8,7 @@ Thanks @huide, indeed the `TODO` list looks good but it looks a bit extensive to
 Sorry for the long post, just wanted to give my feedback so far :slightly_smiling_face: (edited) 
 
 ---------------------------------------<br>
-08/08 logs:
+08/08 logs:<br>
 ---------------------------------------<br>
 
 1) Before starting executing experiments, first clean up any data from previous executions (have a look to the system tests jankins job to have an idea):
