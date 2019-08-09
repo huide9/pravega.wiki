@@ -19,5 +19,7 @@ Sorry for the long post, just wanted to give my feedback so far :slightly_smilin
 2) Use the appropriate Zookeeper image (important bugfix in there): pravega/zookeeper:0.2.2
 Raul Gracia 12:00 PM
 py tools\longevity_tests.py --image-repository=raulgracia/pravega-longevity --image-tag=26.5e8ec4b-0.5.0-2308.c49f794-SNAPSHOT-jdk11-jaxb-4 --controller-uri=tcp://10.100.200.226:9090 --test=small-key deploy
-Raul Gracia 12:15 PM
+
+
+Jenkins refernece:  (system test)
 https://asdstash.isus.emc.com/projects/NAUT/repos/nautilus-pipelines
