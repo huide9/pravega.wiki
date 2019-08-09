@@ -17,6 +17,9 @@
     - [3. zookeeper](#zookeeper)
     - [4. pravega](#4-pravega)
       - [operator](#operator)
+  - [longevity execution](#longevity)
+    - [execution](#execution)
+    - [monitoring](#monitoring)
 
 # deployment
 
@@ -445,7 +448,7 @@ helm install charts/pravega --name <preferred-name> --set zookeeperUri=example-c
 ```
 $ python tools\longevity_tests.py --image-repository=raulgracia/pravega-longevity --image-tag=26.5e8ec4b-0.5.0-2308.c49f794-SNAPSHOT-jdk11-jaxb-4 --controller-uri=tcp://10.100.200.21:9090 --test=small-key deploy
 ```
-### monitor
+### monitoring
 
 to see if pravega-longevity run:
 ```
