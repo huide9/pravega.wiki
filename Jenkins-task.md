@@ -1,0 +1,54 @@
+
+# step 0 - retrieve repo
+git clone git@github.com:pravega/pravega.git
+git clone git@github.com:pravega/zookeeper-operator.git
+git clone git@github.com:pravega/pravega-operator.git
+git clone git@github.com:pravega/pravega-longevity.git
+
+# step 1 - build images (*)
+cd $PRAVEGA_SRC
+./gradlew buildBookkeeperImage
+./gradlew buildPravegaImage
+
+?longevity ?
+cd $PRAVEGA-LONGEVITY_SRC
+build?
+
+
+
+# step 2 - push images to registry
+docker tag pravega/bookkeeper:latest devops-repo.isus.emc.com:8116/yinh4/bookkeeper:$(date)
+docker push devops-repo.isus.emc.com:8116/yinh4/bookkeeper:$(date)
+docker tag pravega/pravega:latest    devops-repo.isus.emc.com:8116/yinh4/pravega:$(date)
+docker push devops-repo.isus.emc.com:8116/yinh4/pravega:$(date)
+
+?longevity image?
+
+
+# step 3 - connect to target pks cluster & setup
+
+$CLUSTER="test-huide-longevity"
+pks login -a pks-api.frost.local -u lab-admin -p P@ssw0rd
+pks get-credentials $CLUSTER  'password?' using shell script? can jenkins interfact with
+
+
+## step 3.1 cleanup
+  kb delete zk/pravega-zk
+  kb delete pravegacluster/pravega
+
+
+  kb delete deploy/pravega-operator
+  kb delete pod/zookeeper-operator-7b96d9d548-nm997
+
+  kb delete deployment.apps/zookeeper-operator
+
+  kb delete crd/pravegaclusters.pravega.pravega.io
+  kb delete crd/zookeeperclusters.zookeeper.pravega.io
+
+  helm delete shaka-zulu
+  kb delete pvc/pravega-tier2
+
+## step 3.2 deploy
+  
+
+
