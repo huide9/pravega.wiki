@@ -61,9 +61,11 @@ pks get-credentials $CLUSTER  'password?' using shell script? can jenkins interf
 #### pravega-op
 #### pravega
 
-## longevity execution
+# step 4: longevity execution
 ```
 $ python tools\longevity_tests.py --image-repository=devops-repo.isus.emc.com:8116/yinh4/pravega-longevity --image-tag=jdk11 --controller-uri=tcp://10.100.xxx.xx:9090 --test=small-key deploy
 ```
 
+# step 5: log capturing 
 
+# step 6: log analyzing and reporting
