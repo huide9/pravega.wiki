@@ -48,7 +48,22 @@ pks get-credentials $CLUSTER  'password?' using shell script? can jenkins interf
   helm delete shaka-zulu
   kb delete pvc/pravega-tier2
 
-## step 3.2 deploy
-  
+## step 3.2 deployment
+
+### storageClass and tier2 (nfs-isilon)
+### zookeeper-op / zk
+#### CRD
+#### RBAC
+#### zk
+### pravega-op
+#### CRD
+#### RBAC for webhook fix?
+#### pravega-op
+#### pravega
+
+## longevity execution
+```
+$ python tools\longevity_tests.py --image-repository=devops-repo.isus.emc.com:8116/yinh4/pravega-longevity --image-tag=jdk11 --controller-uri=tcp://10.100.xxx.xx:9090 --test=small-key deploy
+```
 
 
