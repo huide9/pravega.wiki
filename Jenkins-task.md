@@ -4,7 +4,9 @@
     - [step 1:build images](#step-1-build-images)
     - [step 2:push images to registry](#step-2-push-images-to-registry)
     - [step 3:connect to target pks cluster and setup](#step-3-connect-to-target-pks-cluster-and-setup)
-
+    - [step 4:longevity execution](#step-4-longevity-execution)
+    - [step 5: log capturing](#step-5-log-capturing)
+    - [step 6: log analyzing and reporting](#step-6-log-analyzing-and-reporting)
 [Jenkins grammar](#Jenkins-grammar)
   - [Git op](#Git-op)
     - [gitcommit.groovy](#gitcommit-groovy)
@@ -69,6 +71,25 @@ pks get-credentials $CLUSTER  'password?' using shell script? can jenkins interf
   kb delete pvc/pravega-tier2
 
 #### step 3.2 deploy
+##### storageClass and tier2 (nfs-isilon)	
+##### zookeeper-op / zk	
+###### CRD	
+###### RBAC	
+###### zk	
+##### pravega-op / pravega	
+###### CRD	
+###### RBAC for webhook fix?	
+###### pravega-op	
+###### pravega	
+
+### step 4: longevity execution	
+```
+$ python tools\longevity_tests.py --image-repository=devops-repo.isus.emc.com:8116/yinh4/pravega-longevity --image-tag=jdk11 --controller-uri=tcp://10.100.xxx.xx:9090 --test=small-key deploy
+```
+
+### step 5: log capturing 
+
+### step 6: log analyzing and reporting
 
 # Jenkins grammar
 ## Git op
