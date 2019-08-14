@@ -20,6 +20,11 @@ git clone git@github.com:pravega/zookeeper-operator.git
 git clone git@github.com:pravega/pravega-operator.git
 git clone git@github.com:pravega/pravega-longevity.git
 
+
+
+trigger : time (*) / build  
+
+
 ### step 1: build images
 cd $PRAVEGA_SRC
 ./gradlew buildBookkeeperImage
