@@ -1,8 +1,8 @@
 [Part 1](*Part-1)
   - [step by step](#step-by-step)
     - [step 0:retrieve repo](#step-0-retrieve-repo)
-    - [step 1:build images](#step-1-build-images)
-    - [step 2:push images to registry](#step-2-push-images-to-registry)
+    - [~~step 1:build images~~](#step-1-build-images)
+    - [~~step 2:push images to registry~~](#step-2-push-images-to-registry)
     - [step 3:connect to target pks cluster and setup](#step-3-connect-to-target-pks-cluster-and-setup)
     - [step 4:longevity execution](#step-4-longevity-execution)
     - [step 5: log capturing](#step-5-log-capturing)
@@ -27,7 +27,8 @@ git clone git@github.com:pravega/pravega-longevity.git
 trigger : time (*) / build  
 
 
-### step 1: build images
+### ~~step 1: build images~~
+
 cd $PRAVEGA_SRC
 ./gradlew buildBookkeeperImage
 ./gradlew buildPravegaImage
@@ -36,15 +37,19 @@ cd $PRAVEGA_SRC
 cd $PRAVEGA-LONGEVITY_SRC
 build?
 
-
-
-### step 2: push images to registry
+### ~~step 2: push images to registry~~
 docker tag pravega/bookkeeper:latest devops-repo.isus.emc.com:8116/yinh4/bookkeeper:$(date)
 docker push devops-repo.isus.emc.com:8116/yinh4/bookkeeper:$(date)
 docker tag pravega/pravega:latest    devops-repo.isus.emc.com:8116/yinh4/pravega:$(date)
 docker push devops-repo.isus.emc.com:8116/yinh4/pravega:$(date)
 
-?longevity image?
+### step 1,2: merged - using the "official" registry instead
+
+memo: Flavio asked to talk with him to decide which repo to be used.  any suggestions?
+
+question:  ?longevity image?  pravega-longevity will also be upload to "official" registry? where?
+          why:
+           . everyone using same test code(pravega-longevity image) and target test images (pravega image); no confusion
 
 
 ### step 3: connect to target pks cluster and setup
