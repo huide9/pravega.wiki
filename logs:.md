@@ -3,14 +3,14 @@
   - won't build from source code
   - don't use personal artifactory
   - no need push to registry, using "official" artifactory instead  
-    - need to be confirmed: which is the "official" artifactory
+    - **need to be confirmed: which is the "official" artifactory**
 * using githup instead on-page test code
   - so far: huide9/pravega-longevity: draft-0.1 and v0.10 is using (good for init dev phase)
-  - offical repo?  pravega/pravega-longevity ? 
+  - **offical github repo to be merged into?  pravega/pravega-longevity ?** 
 * artifactory:
   - pravega/zookeeper/operators/pravega-longevity all in my personal artifactory
     - works in dev phase for easily code change till the first PR
-  - TBD the "official" ?  (flavio / ashish? )
+  - **TBD the "official" registry path ?  (flavio / ashish? )**
 * log analyzing 
   - 0820 8:am meeting with Sumit
   - Flavio suggested to talk to Raul for further topics(08/16)
