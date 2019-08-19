@@ -2,7 +2,8 @@
 * 12 hours for every test executuion (flavio suggested on 08/14 team meeting)
   - won't build from source code
   - don't use personal artifactory
-  - no need push to registry, using "official" artifactory instead  (need to be confirmed: which is the "official" artifactory
+  - no need push to registry, using "official" artifactory instead  
+    - need to be confirmed: which is the "official" artifactory
 * using githup instead on-page test code
   - so far: huide9/pravega-longevity: draft-0.1 and v0.10 is using (good for init dev phase)
   - offical repo?  pravega/pravega-longevity ? 
